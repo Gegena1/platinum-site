@@ -1,0 +1,38 @@
+node_modules/
+
+# Секреты и локальные конфиги
+.env
+.env.local
+
+# База данных и WAL-журналы
+База данных/*.db
+База данных/*.db-*
+*.db
+*.db-shm
+*.db-wal
+
+# Логи
+*.log
+server/cloudflared.log
+server.log
+server.err.log
+
+# Файл туннеля
+cloudflared.exe
+server/cloudflared_run.exe
+
+# Кэш генератора иконок
+Image/.fonts/
+
+# Резервные копии
+Image/logo_original_backup.png
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini

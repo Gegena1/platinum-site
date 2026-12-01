@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platinum - Фитнес Зал</title>
+    <link rel="stylesheet" href="/Стил/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="logo" style="text-decoration:none">
+                <img src="/Image/logo.png" alt="Platinum" class="logo-img">
+            </a>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="menu-btn"><i class="fa-img fa-img-bars"></i></label>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#trainers">Тренеры</a></li>
+                <li><a href="#schedule">Расписание</a></li>
+                <li><a href="#pricing">Абонементы</a></li>
+                <li><a href="#contact">Контакты</a></li>
+                <li id="navLoginItem"><a href="/Страници/Вход.html" class="btn-nav btn-login">Вход</a></li>
+                <li id="navAuthItem"><a href="/Страници/Регистрация.html" class="btn-nav">Регистрация</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>СТАНЬ ЛУЧШЕЙ ВЕРСИЕЙ СЕБЯ</h1>
+            <p>Премиальный фитнес-клуб с современным оборудованием и лучшими тренерами города</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">Наши услуги</a>
+                <a href="#contact" class="btn btn-outline">Записаться</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Клиентов</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">15</span>
+                    <span class="stat-label">Тренеров</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Программ</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Наши Услуги</h2>
+            <p class="section-subtitle">Всё необходимое для вашего здоровья и формы</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-img fa-img-dumbbell"></i></div>
+                    <h3>Тренажёрный зал</h3>
+                    <p>Современное оборудование премиум-класса для силовых и кардио тренировок</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-img fa-img-users"></i></div>
+                    <h3>Групповые занятия</h3>
+                    <p>Йога, пилатес, аэробика, кроссфит и многое другое</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-img fa-img-user-tie"></i></div>
+                    <h3>Персональный тренер</h3>
+                    <p>Индивидуальные программы тренировок под ваши цели</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-img fa-img-spa"></i></div>
+                    <h3>Кардио-зона</h3>
+                    <p>Беговые дорожки, вело- и эллиптические тренажёры с пульсометрами</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-img fa-img-apple-alt"></i></div>
+                    <h3>Фитнес-бар</h3>
+                    <p>Полезные коктейли, смузи и спортивное питание</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-img fa-img-heartbeat"></i></div>
+                    <h3>Функциональное тестирование</h3>
+                    <p>Диагностика движений и подбор индивидуальной программы тренировок</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="trainers" class="trainers">
+        <div class="container">
+            <h2 class="section-title">Наши Тренеры</h2>
+            <p class="section-subtitle">Опытные профессионалы, которые помогут вам достичь результата</p>
+            <div class="trainers-grid">
+                <div class="trainer-card">
+                    <div class="trainer-avatar"><i class="fa-img fa-img-user"></i></div>
+                    <h3>Алексей Петров</h3>
+                    <span class="trainer-spec">Силовые тренировки</span>
+                    <p>Опыт более 10 лет. Мастер спорта по тяжёлой атлетике.</p>
+                </div>
+                <div class="trainer-card">
+                    <div class="trainer-avatar"><i class="fa-img fa-img-user"></i></div>
+                    <h3>Мария Иванова</h3>
+                    <span class="trainer-spec">Йога и пилатес</span>
+                    <p>Сертифицированный инструктор с 8-летним стажем.</p>
+                </div>
+                <div class="trainer-card">
+                    <div class="trainer-avatar"><i class="fa-img fa-img-user"></i></div>
+                    <h3>Дмитрий Козлов</h3>
+                    <span class="trainer-spec">Кроссфит</span>
+                    <p>Призёр чемпионатов по функциональному тренингу.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="schedule">
+        <div class="container">
+            <h2 class="section-title">Расписание</h2>
+            <p class="section-subtitle">Мы работаем для вас каждый день</p>
+            <div class="schedule-grid">
+                <div class="schedule-item">
+                    <i class="fa-img fa-img-clock"></i>
+                    <h3>Пн — Пт</h3>
+                    <p>08:00 — 22:00</p>
+                </div>
+                <div class="schedule-item">
+                    <i class="fa-img fa-img-clock"></i>
+                    <h3>Суббота</h3>
+                    <p>08:00 — 22:00</p>
+                </div>
+                <div class="schedule-item">
+                    <i class="fa-img fa-img-clock"></i>
+                    <h3>Воскресенье</h3>
+                    <p>Выходной</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Абонементы</h2>
+            <p class="section-subtitle">Выберите подходящий вариант</p>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>Базовый</h3>
+                    <div class="price">2 500 сом<span>/мес</span></div>
+                    <ul>
+                        <li><i class="fa-img fa-img-check"></i> Тренажёрный зал</li>
+                        <li><i class="fa-img fa-img-check"></i> Раздевалки и душ</li>
+                        <li class="disabled"><i class="fa-img fa-img-times"></i> Групповые занятия</li>
+                        <li class="disabled"><i class="fa-img fa-img-times"></i> СПА и сауна</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline-dark">Выбрать</a>
+                </div>
+                <div class="price-card featured">
+                    <div class="badge">Популярный</div>
+                    <h3>Стандарт</h3>
+                    <div class="price">4 500 сом<span>/мес</span></div>
+                    <ul>
+                        <li><i class="fa-img fa-img-check"></i> Тренажёрный зал</li>
+                        <li><i class="fa-img fa-img-check"></i> Раздевалки и душ</li>
+                        <li><i class="fa-img fa-img-check"></i> Групповые занятия</li>
+                        <li class="disabled"><i class="fa-img fa-img-times"></i> СПА и сауна</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Выбрать</a>
+                </div>
+                <div class="price-card">
+                    <h3>Премиум</h3>
+                    <div class="price">7 000 сом<span>/мес</span></div>
+                    <ul>
+                        <li><i class="fa-img fa-img-check"></i> Тренажёрный зал</li>
+                        <li><i class="fa-img fa-img-check"></i> Раздевалки и душ</li>
+                        <li><i class="fa-img fa-img-check"></i> Групповые занятия</li>
+                        <li><i class="fa-img fa-img-check"></i> СПА и сауна</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline-dark">Выбрать</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с Нами</h2>
+            <p class="section-subtitle">Мы всегда рады ответить на ваши вопросы</p>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fa-img fa-img-phone"></i>
+                        <div>
+                            <h4>Телефон</h4>
+                            <p>+996 557551212</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-img fa-img-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@platinum-fitness.ru</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-img fa-img-map-marker-alt"></i>
+                        <div>
+                            <h4>Адрес</h4>
+                            <p>г. Каракол Улица Токтогула, 205 </p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://t.me/Platnium_bot" target="_blank"><i class="fa-img fa-img-telegram"></i></a>
+                        <a href="https://l.instagram.com/?u=https%3A%2F%2Fapi.whatsapp.com%2Fsend%3Fphone%3D996557551212%26utm_source%3Dig%26utm_medium%3Dsocial%26utm_content%3Dlink_in_bio%26fbclid%3DPAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGniznGqpcsby0uPnmIkg9x2sr-XwQW8ZGq4rkjTASWmPN0-3G_X87NotcOEuM_aem_yfE9HyfAd6JMFJhMV1bm-w&e=AUB1YrzuxFOOO9uvkT5P74yIja2rGON3xY7r6lZSzTql0-_Jp5UhW6U9NwWVGWtL0dJ-ojIUi0C6tEz_OXRgj2EHNpVjoSYIy0oXiGwRo6XUx6_sb9yMHOeH9jZ25KB9m19Xdbs" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://www.instagram.com/platinum_club_karakol/" target="_blank"><i class="fa-img fa-img-instagram"></i></a>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <input type="text" name="name" placeholder="Ваше имя" required>
+                    <input type="tel" name="phone" placeholder="Телефон" required>
+                    <input type="email" name="email" placeholder="Email">
+                    <textarea name="message" placeholder="Сообщение" rows="4"></textarea>
+                    <button type="submit" class="btn btn-primary">Отправить заявку</button>
+                    <div class="edit-message" id="contactMessage" style="margin-top:10px"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fa-img fa-img-dumbbell"></i>
+                    <span>Platinum</span>
+                </div>
+                <p>&copy; 2026 Platinum Фитнес. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/glavnaya.js"></script>
+</body>
+</html>

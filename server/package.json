@@ -1,0 +1,17 @@
+{
+  "name": "platinum-fitness-server",
+  "version": "1.0.0",
+  "description": "Сервер фитнес-клуба Platinum",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "bot": "node ../Телеграмм_бот/Platinum_bot.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.9.0",
+    "express": "^4.18.2",
+    "node-telegram-bot-api": "^0.66.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

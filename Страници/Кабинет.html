@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — Platinum Фитнес</title>
+    <link rel="stylesheet" href="/Стил/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+<header>
+    <nav class="navbar">
+        <a href="Гланвая.html" class="logo" style="text-decoration:none">
+            <img src="/Image/logo.png" alt="Platinum" class="logo-img">
+        </a>
+        <input type="checkbox" id="menu-toggle-cabinet" class="menu-toggle">
+        <label for="menu-toggle-cabinet" class="menu-btn"><i class="fa-img fa-img-bars"></i></label>
+        <div class="nav-auth-links">
+            <a href="Гланвая.html" class="btn-nav-link">Главная</a>
+            <a href="#" class="btn-nav-link" id="logoutBtn">
+                <i class="fa-img fa-img-sign-out-alt"></i> Выйти
+            </a>
+        </div>
+    </nav>
+</header>
+
+<main class="cabinet-main">
+    <div class="cabinet-container">
+        <!-- Профиль пользователя -->
+        <div class="cabinet-sidebar">
+            <div class="profile-card">
+                <div class="profile-avatar" id="profileAvatar">
+                    <i class="fa-img fa-img-user"></i>
+                </div>
+                <h2 class="profile-name" id="profileName">—</h2>
+                <span class="profile-email" id="profileEmail">—</span>
+                <span class="profile-since" id="profileSince">—</span>
+            </div>
+            <nav class="cabinet-nav">
+                <button class="cabinet-nav-item active" data-tab="overview">
+                    <i class="fa-img fa-img-home"></i> Обзор
+                </button>
+                <button class="cabinet-nav-item" data-tab="edit">
+                    <i class="fa-img fa-img-user-edit"></i> Редактировать
+                </button>
+                <button class="cabinet-nav-item" data-tab="subscription">
+                    <i class="fa-img fa-img-crown"></i> Абонемент
+                </button>
+                <button class="cabinet-nav-item" data-tab="security">
+                    <i class="fa-img fa-img-shield-alt"></i> Безопасность
+                </button>
+                <button class="cabinet-nav-item" data-tab="cards">
+                    <i class="fa-img fa-img-credit-card"></i> Мои карты
+                </button>
+                <button class="cabinet-nav-item" data-tab="my-messages">
+                    <i class="fa-img fa-img-envelope"></i> Мои обращения <span class="nav-badge" id="myMsgBadge" style="display:none">0</span>
+                </button>
+                <a href="admin.html" class="cabinet-nav-item" id="adminNavBtn" style="display:none;text-decoration:none">
+                    <i class="fa-img fa-img-user-shield"></i> Админ-панель
+                </a>
+            </nav>
+        </div>
+
+        <!-- Контент вкладок -->
+        <div class="cabinet-content">
+
+            <!-- Вкладка: Обзор -->
+            <div class="cabinet-tab active" id="tab-overview">
+                <h2 class="cabinet-title">Добро пожаловать, <span id="welcomeName"></span>!</h2>
+                <p class="cabinet-subtitle">Ваш личный кабинет в Platinum Фитнес</p>
+
+                <div class="info-cards-grid">
+                    <div class="info-card">
+                        <div class="info-card-icon"><i class="fa-img fa-img-user"></i></div>
+                        <div class="info-card-content">
+                            <span class="info-card-label">Имя</span>
+                            <span class="info-card-value" id="infoFirstName">—</span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon"><i class="fa-img fa-img-user"></i></div>
+                        <div class="info-card-content">
+                            <span class="info-card-label">Фамилия</span>
+                            <span class="info-card-value" id="infoLastName">—</span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon"><i class="fa-img fa-img-envelope"></i></div>
+                        <div class="info-card-content">
+                            <span class="info-card-label">Email</span>
+                            <span class="info-card-value" id="infoEmail">—</span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon"><i class="fa-img fa-img-phone"></i></div>
+                        <div class="info-card-content">
+                            <span class="info-card-label">Телефон</span>
+                            <span class="info-card-value" id="infoPhone">—</span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon"><i class="fa-img fa-img-calendar-alt"></i></div>
+                        <div class="info-card-content">
+                            <span class="info-card-label">Дата рождения</span>
+                            <span class="info-card-value" id="infoBirthdate">—</span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon"><i class="fa-img fa-img-clock"></i></div>
+                        <div class="info-card-content">
+                            <span class="info-card-label">Дата регистрации</span>
+                            <span class="info-card-value" id="infoCreated">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вкладка: Редактирование профиля -->
+            <div class="cabinet-tab" id="tab-edit">
+                <h2 class="cabinet-title">Редактировать профиль</h2>
+                <p class="cabinet-subtitle">Обновите свои личные данные</p>
+
+                <form class="edit-form" id="editForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editFirstName">Имя</label>
+                            <div class="input-wrapper">
+                                <i class="fa-img fa-img-user"></i>
+                                <input type="text" id="editFirstName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="editLastName">Фамилия</label>
+                            <div class="input-wrapper">
+                                <i class="fa-img fa-img-user"></i>
+                                <input type="text" id="editLastName" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editEmail">Email</label>
+                        <div class="input-wrapper">
+                            <i class="fa-img fa-img-envelope"></i>
+                            <input type="email" id="editEmail" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editPhone">Телефон</label>
+                        <div class="input-wrapper">
+                            <i class="fa-img fa-img-phone"></i>
+                            <input type="tel" id="editPhone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editBirthdate">Дата рождения</label>
+                        <div class="input-wrapper">
+                            <i class="fa-img fa-img-calendar-alt"></i>
+                            <input type="date" id="editBirthdate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-img fa-img-save"></i> Сохранить изменения
+                        </button>
+                    </div>
+                    <div class="edit-message" id="editMessage"></div>
+                </form>
+            </div>
+
+            <!-- Вкладка: Абонемент -->
+            <div class="cabinet-tab" id="tab-subscription">
+                <h2 class="cabinet-title">Ваш абонемент</h2>
+                <p class="cabinet-subtitle">Управление подпиской</p>
+
+                <div class="subscription-status" id="subStatus">
+                    <div class="sub-icon inactive">
+                        <i class="fa-img fa-img-crown"></i>
+                    </div>
+                    <h3 id="subTitle">Абонемент не активен</h3>
+                    <p id="subDesc">Выберите подходящий абонемент для доступа ко всем возможностям клуба</p>
+                    <p id="subUntil" style="margin-top:6px;font-size:14px;color:#888"></p>
+                </div>
+
+                <div class="pricing-grid cabinet-pricing">
+                    <div class="price-card" data-plan="basic">
+                        <h3>Базовый</h3>
+                        <div class="price">2 500 сом<span>/мес</span></div>
+                        <ul>
+                            <li><i class="fa-img fa-img-check"></i> Тренажёрный зал</li>
+                            <li><i class="fa-img fa-img-check"></i> Раздевалки и душ</li>
+                            <li class="disabled"><i class="fa-img fa-img-times"></i> Групповые занятия</li>
+                            <li class="disabled"><i class="fa-img fa-img-times"></i> СПА и сауна</li>
+                        </ul>
+                        <button class="btn btn-outline-dark btn-select-plan" data-plan="basic" data-price="2500">Оплатить</button>
+                    </div>
+                    <div class="price-card featured" data-plan="standard">
+                        <div class="badge">Популярный</div>
+                        <h3>Стандарт</h3>
+                        <div class="price">4 500 сом<span>/мес</span></div>
+                        <ul>
+                            <li><i class="fa-img fa-img-check"></i> Тренажёрный зал</li>
+                            <li><i class="fa-img fa-img-check"></i> Раздевалки и душ</li>
+                            <li><i class="fa-img fa-img-check"></i> Групповые занятия</li>
+                            <li class="disabled"><i class="fa-img fa-img-times"></i> СПА и сауна</li>
+                        </ul>
+                        <button class="btn btn-primary btn-select-plan" data-plan="standard" data-price="4500">Оплатить</button>
+                    </div>
+                    <div class="price-card" data-plan="premium">
+                        <h3>Премиум</h3>
+                        <div class="price">7 000 сом<span>/мес</span></div>
+                        <ul>
+                            <li><i class="fa-img fa-img-check"></i> Тренажёрный зал</li>
+                            <li><i class="fa-img fa-img-check"></i> Раздевалки и душ</li>
+                            <li><i class="fa-img fa-img-check"></i> Групповые занятия</li>
+                            <li><i class="fa-img fa-img-check"></i> СПА и сауна</li>
+                        </ul>
+                        <button class="btn btn-outline-dark btn-select-plan" data-plan="premium" data-price="7000">Оплатить</button>
+                    </div>
+                </div>
+
+                <!-- История платежей -->
+                <div id="paymentHistorySection" style="margin-top:40px;display:none">
+                    <h3 style="margin-bottom:16px;font-weight:700"><i class="fa-img fa-img-receipt"></i> История платежей</h3>
+                    <div id="paymentHistoryList" class="payment-history-list"></div>
+                </div>
+            </div>
+
+            <!-- Вкладка: Безопасность -->
+            <div class="cabinet-tab" id="tab-security">
+                <h2 class="cabinet-title">Безопасность</h2>
+                <p class="cabinet-subtitle">Смена пароля</p>
+
+                <form class="edit-form" id="passwordForm">
+                    <div class="form-group">
+                        <label for="currentPassword">Текущий пароль</label>
+                        <div class="input-wrapper">
+                            <i class="fa-img fa-img-lock"></i>
+                            <input type="password" id="currentPassword" required minlength="8" placeholder="Введите текущий пароль">
+                            <button type="button" class="toggle-password" onclick="togglePassword('currentPassword')">
+                                <i class="fa-img fa-img-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newPassword">Новый пароль</label>
+                        <div class="input-wrapper">
+                            <i class="fa-img fa-img-lock"></i>
+                            <input type="password" id="newPassword" required minlength="8" placeholder="Минимум 8 символов">
+                            <button type="button" class="toggle-password" onclick="togglePassword('newPassword')">
+                                <i class="fa-img fa-img-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmNewPassword">Подтвердите новый пароль</label>
+                        <div class="input-wrapper">
+                            <i class="fa-img fa-img-lock"></i>
+                            <input type="password" id="confirmNewPassword" required minlength="8" placeholder="Повторите пароль">
+                            <button type="button" class="toggle-password" onclick="togglePassword('confirmNewPassword')">
+                                <i class="fa-img fa-img-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-img fa-img-key"></i> Сменить пароль
+                        </button>
+                    </div>
+                    <div class="edit-message" id="passwordMessage"></div>
+                </form>
+
+                <div class="danger-zone">
+                    <h3><i class="fa-img fa-img-exclamation-triangle"></i> Опасная зона</h3>
+                    <p>Удаление аккаунта приведёт к безвозвратной потере всех данных.</p>
+                    <button class="btn btn-danger" id="deleteAccountBtn">
+                        <i class="fa-img fa-img-trash-alt"></i> Удалить аккаунт
+                    </button>
+                </div>
+            </div>
+
+            <!-- Вкладка: Мои карты -->
+            <div class="cabinet-tab" id="tab-cards">
+                <h2 class="cabinet-title"><i class="fa-img fa-img-credit-card"></i> Мои карты</h2>
+                <p class="cabinet-subtitle">Управление достаточными платёжными картами</p>
+
+                <div style="margin-bottom: 30px;">
+                    <button class="btn btn-primary" id="addCardBtn">
+                        <i class="fa-img fa-img-plus"></i> Добавить карту
+                    </button>
+                </div>
+
+                <div class="cards-table-wrapper">
+                    <table class="cards-table" id="cardsTable">
+                        <thead>
+                        <tr>
+                            <th>Номер карты</th>
+                            <th>Тип</th>
+                            <th>Имя держателя</th>
+                            <th>Срок действия</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                        </thead>
+                        <tbody id="cardsTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 40px; color: #888;">
+                                Нет сохранённых карт. <a href="#" onclick="document.getElementById('addCardBtn').click(); return false;" style="color: #d4af37; text-decoration: underline;">Добавить первую карту</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Вкладка: Мои обращения -->
+            <div class="cabinet-tab" id="tab-my-messages">
+                <h2 class="cabinet-title"><i class="fa-img fa-img-envelope"></i> Мои обращения</h2>
+                <p class="cabinet-subtitle">История ваших сообщений и ответы администратора</p>
+                <div style="margin:10px 0 20px">
+                    <a href="Гланвая.html#contact" class="btn btn-primary">
+                        <i class="fa-img fa-img-paper-plane"></i> Написать в поддержку
+                    </a>
+                </div>
+                <div id="myMessagesContainer" class="messages-list"></div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<!-- Модалка подтверждения удаления -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal-card">
+        <div class="modal-icon" style="background:rgba(231,76,60,.15);color:#e74c3c">
+            <i class="fa-img fa-img-exclamation-triangle"></i>
+        </div>
+        <h2>Удалить аккаунт?</h2>
+        <p>Это действие нельзя отменить. Все данные будут удалены навсегда.</p>
+        <div class="modal-buttons">
+            <button class="btn btn-outline" id="cancelDelete">Отмена</button>
+            <button class="btn btn-danger" id="confirmDelete">Удалить</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модалка оплаты -->
+<div class="modal-overlay" id="paymentModal">
+    <div class="modal-card" style="max-width:440px;width:100%;text-align:left">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+            <h2 style="margin:0;font-size:1.3rem" id="payModalTitle">Оплата абонемента</h2>
+            <button type="button" id="closePaymentModal" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:#888;line-height:1">&times;</button>
+        </div>
+        <div id="paymentFormWrap">
+            <div style="background:rgba(212,175,55,.1);border-radius:10px;padding:14px 18px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center">
+                <span style="font-weight:600" id="payPlanLabel">Стандарт</span>
+                <span style="font-weight:700;font-size:1.15rem;color:#d4af37" id="payAmountLabel">4 500 сом</span>
+            </div>
+
+            <!-- Выбор сохранённой карты -->
+            <div id="savedCardsSection" style="margin-bottom:18px;display:none">
+                <label style="font-size:13px;font-weight:600;margin-bottom:8px;display:block">Сохранённые карты</label>
+                <div id="savedCardsList" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px"></div>
+                <button type="button" id="addNewCardPayBtn" class="btn btn-outline" style="width:100%;padding:10px;font-size:13px">
+                    + Добавить новую карту
+                </button>
+            </div>
+
+            <!-- Форма ввода новой карты -->
+            <form id="cardPaymentForm" autocomplete="off" style="display:none">
+                <div class="form-group" style="margin-bottom:14px">
+                    <label style="font-size:13px;font-weight:600;margin-bottom:4px;display:block">Номер карты</label>
+                    <input type="text" id="payCardNumber" maxlength="19" placeholder="0000 0000 0000 0000" required
+                           style="width:100%;padding:12px 14px;border:1px solid #ddd;border-radius:8px;font-size:16px;letter-spacing:1px;font-family:monospace">
+                    <div id="cardNumberError" style="color:#e74c3c;font-size:12px;margin-top:4px;display:none"></div>
+                </div>
+                <div style="display:flex;gap:12px;margin-bottom:14px">
+                    <div class="form-group" style="flex:1">
+                        <label style="font-size:13px;font-weight:600;margin-bottom:4px;display:block">Срок</label>
+                        <input type="text" id="payCardExpiry" maxlength="5" placeholder="MM/ГГ" required
+                               style="width:100%;padding:12px 14px;border:1px solid #ddd;border-radius:8px;font-size:16px;font-family:monospace">
+                    </div>
+                    <div class="form-group" style="flex:1">
+                        <label style="font-size:13px;font-weight:600;margin-bottom:4px;display:block">CVV</label>
+                        <input type="password" id="payCardCVV" maxlength="4" placeholder="•••" required
+                               style="width:100%;padding:12px 14px;border:1px solid #ddd;border-radius:8px;font-size:16px;font-family:monospace">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom:18px">
+                    <label style="font-size:13px;font-weight:600;margin-bottom:4px;display:block">Имя на карте</label>
+                    <input type="text" id="payCardHolder" placeholder="IVAN IVANOV" required
+                           style="width:100%;padding:12px 14px;border:1px solid #ddd;border-radius:8px;font-size:15px;text-transform:uppercase">
+                </div>
+
+                <div style="margin-bottom:18px">
+                    <label class="checkbox-label" style="gap:10px">
+                        <input type="checkbox" id="paySaveCard" checked>
+                        <span class="checkmark"></span>
+                        <span class="checkbox-text">Сохранить карту для будущих платежей</span>
+                    </label>
+                </div>
+
+                <div id="payFormError" style="color:#e74c3c;font-size:13px;margin-bottom:10px;display:none"></div>
+                <p style="text-align:center;font-size:11px;color:#aaa;margin-top:10px">Демо-режим: реальное списание не производится</p>
+            </form>
+
+            <button type="button" class="btn btn-primary" id="paySubmitBtn" style="width:100%;padding:14px;font-size:16px;font-weight:700;margin-top:16px">
+                <i class="fa-img fa-img-lock"></i> Оплатить <span id="paySubmitAmount"></span>
+            </button>
+        </div>
+
+        <div id="paymentReceiptWrap" style="display:none;text-align:center">
+            <div style="width:64px;height:64px;border-radius:50%;background:rgba(46,204,113,.15);display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px">
+                <i class="fa-img fa-img-check" style="font-size:2rem;color:#2ecc71"></i>
+            </div>
+            <h3 style="margin:0 0 8px">Оплата прошла успешно!</h3>
+            <div id="receiptDetails" style="text-align:left;background:#f8f8f8;border-radius:10px;padding:16px;margin:16px 0;font-size:14px;line-height:1.8"></div>
+            <button type="button" class="btn btn-primary" id="closeReceiptBtn" style="width:100%;padding:12px">Отлично!</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модалка загрузки оплаты -->
+<div class="modal-overlay" id="paymentProcessingModal" style="z-index:10001">
+    <div class="modal-card" style="text-align:center;max-width:320px">
+        <div class="payment-spinner"></div>
+        <h3 style="margin:16px 0 6px">Обработка платежа...</h3>
+        <p style="color:#888;font-size:14px">Пожалуйста, подождите</p>
+    </div>
+</div>
+
+<!-- Модальное окно добавления/редактирования карты -->
+<div class="modal-card-overlay" id="cardModal">
+    <div class="modal-card-body" style="position: relative;">
+        <button class="modal-card-close" onclick="closeCardModal();">×</button>
+        <div class="modal-card-header">
+            <h3 id="cardModalTitle">Добавить карту</h3>
+            <p>Сохраните вашу платёжную карту</p>
+        </div>
+
+        <form id="cardForm">
+            <div class="card-form-group">
+                <label for="cardNumber">Номер карты</label>
+                <input type="text" id="cardNumber" name="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" required>
+            </div>
+
+            <div class="card-form-group">
+                <label for="cardholderName">Имя держателя</label>
+                <input type="text" id="cardholderName" name="cardholderName" placeholder="Иван Иванов" required>
+            </div>
+
+            <div class="card-form-row">
+                <div class="card-form-group">
+                    <label for="cardExpiry">Срок действия</label>
+                    <input type="text" id="cardExpiry" name="cardExpiry" placeholder="МM/ГГ" maxlength="5" required>
+                </div>
+                <div class="card-form-group">
+                    <label for="cardCVV">CVV</label>
+                    <input type="password" id="cardCVV" name="cardCVV" placeholder="•••" maxlength="4" required>
+                </div>
+            </div>
+
+            <div class="card-form-group">
+                <label for="cardType">Тип карты</label>
+                <select id="cardType" name="cardType" required>
+                    <option value="">Выберите тип карты</option>
+                    <option value="visa">Visa</option>
+                    <option value="mastercard">MasterCard</option>
+                    <option value="maestro">Maestro</option>
+                    <option value="unionpay">UnionPay</option>
+                    <option value="other">Другое</option>
+                </select>
+            </div>
+
+            <div class="card-form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="cardDefault" name="cardDefault">
+                    <span class="checkmark"></span>
+                    <span class="checkbox-text">Использовать как карту по умолчанию</span>
+                </label>
+            </div>
+
+            <div class="modal-card-actions">
+                <button type="submit" class="btn-save">Сохранить карту</button>
+                <button type="button" class="btn-cancel" onclick="closeCardModal();">Отмена</button>
+            </div>
+
+            <div id="cardFormError" style="color: #e74c3c; font-size: 0.85rem; margin-top: 12px; text-align: center; display: none;"></div>
+        </form>
+    </div>
+</div>
+
+<script src="/js/cabinet.js"></script>
+</body>
+</html>

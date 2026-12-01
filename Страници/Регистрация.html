@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация — Платиум Фитнес</title>
+    <link rel="stylesheet" href="/Стил/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <header>
+        <nav class="navbar">
+            <a href="Гланвая.html" class="logo" style="text-decoration:none">
+                <img src="/Image/logo.png" alt="Platinum" class="logo-img">
+            </a>
+            <input type="checkbox" id="menu-toggle-register" class="menu-toggle">
+            <label for="menu-toggle-register" class="menu-btn"><i class="fa-img fa-img-bars"></i></label>
+            <div class="nav-auth-links">
+                <a href="/Страници/Гланвая.html" class="btn-nav-link">Главная</a>
+                <a href="/Страници/Регистрация.html" class="btn-nav-link active">Регистрация</a>
+                <a href="/Страници/Вход.html" class="btn-nav-link">Войти</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="auth-main">
+        <div class="auth-container">
+            <div class="auth-card" id="registerCard">
+                <div class="auth-header">
+                    <div class="auth-icon">
+                        <i class="fa-img fa-img-user-plus"></i>
+                    </div>
+                    <h1>Создать аккаунт</h1>
+                    <p>Присоединяйтесь к Платиум Фитнес</p>
+                </div>
+
+                <form class="auth-form" id="registerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">Имя</label>
+                            <div class="input-wrapper">
+                                <i class="fa-img fa-img-user"></i>
+                                <input type="text" id="firstName" name="firstName" placeholder="Ваше имя" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Фамилия</label>
+                            <div class="input-wrapper">
+                                <i class="fa-img fa-img-user"></i>
+                                <input type="text" id="lastName" name="lastName" placeholder="Ваша фамилия" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <div class="input-wrapper">
+                            <i class="fa-img fa-img-envelope"></i>
+                            <input type="email" id="email" name="email" placeholder="example@mail.ru" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <div class="input-wrapper">
+                            <i class="fa-img fa-img-phone"></i>
+                            <input type="tel" id="phone" name="phone" placeholder="+996 (XXX) XXX-XX-XX" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="birthdate">Дата рождения</label>
+                        <div class="input-wrapper">
+                            <i class="fa-img fa-img-calendar-alt"></i>
+                            <input type="date" id="birthdate" name="birthdate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Пароль</label>
+                        <div class="input-wrapper">
+                            <i class="fa-img fa-img-lock"></i>
+                            <input type="password" id="password" name="password" placeholder="Минимум 8 символов" required minlength="8">
+                            <button type="button" class="toggle-password" onclick="togglePassword('password')">
+                                <i class="fa-img fa-img-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bar"><span id="strengthFill"></span></div>
+                            <span class="strength-text" id="strengthText"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Подтвердите пароль</label>
+                        <div class="input-wrapper">
+                            <i class="fa-img fa-img-lock"></i>
+                            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Повторите пароль" required minlength="8">
+                            <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">
+                                <i class="fa-img fa-img-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-msg" id="matchError"></span>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agree" required>
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">Я соглашаюсь с <a href="#">условиями использования</a> и <a href="#">политикой конфиденциальности</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fa-img fa-img-user-plus"></i> Зарегистрироваться
+                    </button>
+                    <div class="error-msg" id="registerError"></div>
+                </form>
+
+                <div class="auth-divider">
+                    <span>или</span>
+                </div>
+
+                <div class="social-auth">
+                    <button class="social-btn vk">
+                        <i class="fa-img fa-img-vk"></i> ВКонтакте
+                    </button>
+                    <button class="social-btn telegram">
+                        <i class="fa-img fa-img-telegram"></i> Telegram
+                    </button>
+                </div>
+
+                <div class="auth-footer">
+                    <p>Уже есть аккаунт? <a href="/Страници/Вход.html">Войти</a></p>
+                </div>
+            </div>
+
+             <!-- Модальное окно успешной регистрации -->
+            <div class="modal-overlay" id="successModal">
+                <div class="modal-card">
+                    <div class="modal-icon success">
+                        <i class="fa-img fa-img-check-circle"></i>
+                    </div>
+                    <h2>Регистрация успешна!</h2>
+                    <p>Добро пожаловать в Платиум Фитнес. На ваш email отправлено письмо для подтверждения.</p>
+                    <a href="Кабинет.html" class="btn btn-primary">В личный кабинет</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/registration.js"></script>
+</body>
+</html>
+
+
+
