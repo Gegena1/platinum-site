@@ -97,6 +97,7 @@
 ├── stop-server.bat           # Остановка на Windows
 ├── .env.example              # Шаблон переменных окружения
 └── package.json
+````
 Быстрый старт
 Требования
 - Node.js 18 или новее
